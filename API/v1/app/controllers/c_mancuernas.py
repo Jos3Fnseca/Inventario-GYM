@@ -7,7 +7,7 @@ mancuernas_endpoints = Blueprint('mancuernas', __name__)
 def verificar_token():
     return validar_token()
 
-@mancuernas_endpoints.route('/mancuernas', methods=['GET'])
+@mancuernas_endpoints.route('/', methods=['GET'])
 def obtener_mancuernas():
 
     idmancuernas = request.args.get('id')

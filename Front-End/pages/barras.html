@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio</title>
+    <!--<link href="../Front-End/css/formularios.css" rel="stylesheet" />-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../index.html">Motiva2 Gym</a>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="../Front-End/pages/barras.html" aria-disabled="true">Barras</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../Front-End/pages/discos.html">Discos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../Front-End/pages/mancuernas.html">Mancuernas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../Front-End/pages/maquinas.html">Máquinas</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div style="padding: 50px 0px 0px 0px;">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col">
+                    <!--Carta de prueba para mostrar la cantidad de barras-->
+                    <div class="card mb-3" style="max-width: 540px;">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://static.vecteezy.com/system/resources/previews/017/334/016/non_2x/gym-barbell-icon-flat-sport-exercise-vector.jpg"
+                                    class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Gestione las barras del gimnasio</h5>
+                                    <p class="card-text">Administre aquí las barras en inventario del gimnasio</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Modal-->
+                    <!--<div>
+                        <h3 class="mb-0">Gestion de Barras</h3>
+                        <p class="text-secondary small mb-0">Administra el inventario de las barras</p>
+                    </div>-->
+                    <div style="padding: 50px 0px 0px 0px;">
+                        <button class="btn btn-primary" onclick="abrirModalCrear()">Nueva Barra</button>
+                    </div>
+
+                    <!--Modal agregar-->
+                    <div class="modal fade" id="modalBarra" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-secondary-subtle">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="modal-titulo">Agregar una Barra</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <!--Formulario Agregar-->
+                                <form id="form-barra">
+                                    <div class="modal-body">
+                                        <input type="hidden" id="barra-id">
+                                        <div class="mb-3">
+                                            <label class="form-label small text-secondary">Nombre de la
+                                                Barra</label>
+                                            <input type="text" id="nombre" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small text-secondary">Peso de la barra</label>
+                                            <input type="text" id="peso" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="submit" class="btn btn-primary">Guardar </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!--Modal 2-->
+
+                    <!--Modal Editar-->
+                    <div class="modal fade" id="modalBarraE" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-secondary-subtle">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="modal-titulo">Editar una barra</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <!--Formulario editar-->
+                                <form id="form-barra-E">
+                                    <div class="modal-body">
+                                        <input type="hidden" id="barra-id-E">
+                                        <div class="mb-3">
+                                            <label class="form-label small text-secondary">Nombre de la
+                                                Barra</label>
+                                            <input type="text" id="nombreE" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small text-secondary">Peso de la barra</label>
+                                            <input type="text" id="pesoE" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="submit" class="btn btn-primary">Guardar </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tabla de Barras -->
+                <div class="col">
+                    <!-- Barra de búsqueda por ID -->
+                    <div class="card border-secondary-subtle mb-4">
+                        <div class="card-body py-3">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-md-8">
+                                    <input type="text" id="buscar-id" class="form-control form-control-sm"
+                                        placeholder="Buscar por ID exacto (ej. 6824d6e3da1b9434df3d6461)...">
+                                </div>
+                                <div class="col-md-4 d-flex gap-2">
+                                    <button class="btn btn-secondary btn-sm w-100"
+                                        onclick="cargarBarras($('#buscar-id').val())">Buscar</button>
+                                    <button class="btn btn-outline-secondary btn-sm w-100"
+                                        onclick="$('#buscar-id').val(''); cargarBarras();">Ver Todos</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Fin barra de busqueda-->
+                    <div class="border rounded-3 overflow-auto">
+                        <div class="card border-secondary-subtle shadow-sm">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0" id="tabla-barras">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nombre</th>
+                                            <th>Cantidad</th>
+                                            <th class="text-end">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4 text-secondary">Cargando
+                                                catálogo...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!--
+                    <table class="table table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">First</th>
+                                <th scope="col">Last</th>
+                                <th scope="col">Handle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">1</th>
+                                <td>Mark</td>
+                                <td>Otto</td>
+                                <td>@mdo</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">2</th>
+                                <td>Jacob</td>
+                                <td>Thornton</td>
+                                <td>@fat</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">3</th>
+                                <td>John</td>
+                                <td>Doe</td>
+                                <td>@social</td>
+                            </tr>
+                        </tbody>
+                    </table>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/barras.js"></script>
+    <script>
+        $(document).ready(() => cargarBarras());
+        $("#form-barra").on("submit", guardarBarra);
+        $("#form-barra-E").on("submit", actualizarBarra);
+
+        function abrirModalCrear() {
+            $("#modal-titulo").text("Nueva Barra");
+            $("#form-barra")[0].reset();
+            $("#barra-id").val("");
+            new bootstrap.Modal(document.getElementById("modalBarra")).show();
+        }
+
+        function abrirModalEditar(barra) {
+            //$("#modal-titulo").text("Editar Barra");
+            $("#barra-id-E").val(barra._id?.$oid || barra._id || barra.id);
+            $("#nombreE").val(barra.tipo);
+            $("#pesoE").val(barra.peso);
+            new bootstrap.Modal(document.getElementById("modalBarraE")).show();
+        }
+    </script>
+</body>
+
+</html>

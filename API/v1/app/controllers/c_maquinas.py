@@ -7,7 +7,7 @@ maquinas_endpoints = Blueprint('maquinas', __name__)
 def verificar_token():
     return validar_token()
 
-@maquinas_endpoints.route('/maquinas', methods=['GET'])
+@maquinas_endpoints.route('/', methods=['GET'])
 def obtener_maquinas():
     idmaquinas = request.args.get('id')
 

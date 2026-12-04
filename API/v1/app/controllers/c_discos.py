@@ -7,7 +7,7 @@ discos_endpoints = Blueprint('discos', __name__)
 def verificar_token():
     return validar_token()
 
-@discos_endpoints.route('/discos', methods=['GET'])
+@discos_endpoints.route('/', methods=['GET'])
 def obtener_discos():
     iddisco = request.args.get('id')
 

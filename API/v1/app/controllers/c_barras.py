@@ -7,7 +7,7 @@ barras_endpoints = Blueprint('barras_endpoints', __name__)
 def verificar_token():
     return validar_token()
 
-@barras_endpoints.route('/barras', methods=['GET'])
+@barras_endpoints.route('/', methods=['GET'])
 def obtener_Barras():
     idBarras = request.args.get('id')
 
@@ -71,7 +71,7 @@ def eliminar_Barras(id):
     error_token = verificar_token()
     if error_token:
         return error_token  # Retorna el error de token si es inválido
-    
+
     resultado = M_Barras.eliminar(id)
     if resultado == -1:
         return jsonify({"error": "Error al eliminar la barra"}), 404
@@ -81,10 +81,10 @@ def eliminar_Barras(id):
 
 @barras_endpoints.route('/barras_buscar/<id>', methods=['GET'])
 def obtener_BarrasId(id):  
-     
     error_token = verificar_token()
     if error_token: 
-        return error_token  # Retorna el error de token si es inválido
+        return error_token 
+    print(f"Buscando barra con id: {id}")  # Retorna el error de token si es inválido
     
     barra = M_Barras.obtener_por_id(id)
     if barra is None:
