@@ -53,6 +53,39 @@ function cargarMaquinas(idFiltro = "") {
     });
 }
 
+function CantidadMaquinas() {
+    $.ajax({
+        url: `${API_URL}/Maquinas/maquinas_cantidad`,
+        method: "GET",
+        headers: getHeaders(),
+        success: function(data) {
+            let cant = Array.isArray(data) ? data : (data.maquinas || data.data || [data]);
+            console.log("Cantidad de máquinas:", cant);
+            
+            const dbody = $("#div-cmaquinas dbody");
+            dbody.empty();
+            
+            if (cant.length === 0) {
+                dbody.append(`<h5 class="text-center text-secondary py-4">Sin máquinas.</h5>`);
+                return;
+            }
+
+          
+            const maquina = cant; // Suponiendo que la respuesta es un objeto con la cantidad
+
+            dbody.append(`
+                <div class="card-body">
+                    <h1 class="card-title">${maquina}</h1>
+                    <p class="card-text">Esta es la cantidad de Máquinas que posee el gimnasio</p>
+                </div>
+            `);
+        
+    },
+        error: function(err) {
+            console.error("Error al cargar la cantidad de máquinas:", err);
+        }
+    });
+}
 
 function guardarMaquina(e) {
     e.preventDefault();

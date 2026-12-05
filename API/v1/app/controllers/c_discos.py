@@ -90,3 +90,16 @@ def obtener_DiscosId(id):
         return jsonify({"error": "No se encontro el disco que está buscando"}), 404
 
     return jsonify(disco), 200
+
+@discos_endpoints.route('/discos_cantidad', methods=['GET'])
+def obtener_cantidad_discos():
+
+    error_token = verificar_token()
+    if error_token:
+        return error_token  # Retorna el error de token si es inválido
+
+    cantidad = M_Discos.cantidad_discos()
+    if cantidad == -1:
+        return jsonify({"error": "Hubo un error, intentelo de nuevo más tarde"}), 500
+
+    return jsonify(cantidad), 200

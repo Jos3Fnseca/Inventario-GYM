@@ -103,4 +103,4 @@ def obtener_cantidad_maquinas():
     if cantidad == -1:
         return jsonify({"error": "Hubo un error, intentelo de nuevo más tarde"}), 500
 
-    return jsonify({"La cantidad de maquinas es de: ": cantidad}), 200
+    return jsonify(cantidad), 200

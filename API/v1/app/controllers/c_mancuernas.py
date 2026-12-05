@@ -101,3 +101,16 @@ def obtener_top5_mancuernas():
     mancuernas_top5 = M_Mancuernas.top5()
     
     return jsonify(mancuernas_top5), 200
+
+@mancuernas_endpoints.route('/mancuernas_cantidad', methods=['GET'])
+def obtener_cantidad_mancuernas():
+
+    error_token = verificar_token()
+    if error_token:
+        return error_token  # Retorna el error de token si es inválido
+
+    cantidad = M_Mancuernas.cantidad_mancuernas()
+    if cantidad == -1:
+        return jsonify({"error": "Hubo un error, intentelo de nuevo más tarde"}), 500
+
+    return jsonify(cantidad), 200

@@ -56,3 +56,23 @@ class M_Mancuernas:
             return mancuernas
         except:
             return []
+
+    @staticmethod
+    def cantidad_mancuernas():
+        try:
+            resultado = list(mongo.db.Mancuernas.aggregate([
+                {
+                    "$group": {
+                        "_id": None,
+                        "total": {
+                            "$sum": {
+                    "$toInt": "$cantidad"
+                }
+                }}
+                }
+                ]))
+
+            total = resultado[0]["total"] if resultado else 0
+            return total
+        except:
+            return -1

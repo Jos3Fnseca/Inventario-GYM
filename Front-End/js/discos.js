@@ -53,6 +53,39 @@ function cargarDiscos(idFiltro = "") {
     });
 }
 
+function CantidadDiscos() {
+    $.ajax({
+        url: `${API_URL}/Discos/discos_cantidad`,
+        method: "GET",
+        headers: getHeaders(),
+        success: function(data) {
+            let cant = Array.isArray(data) ? data : (data.discos || data.data || [data]);
+            console.log("Cantidad de discos:", cant);
+            
+            const dbody = $("#div-cdiscos dbody");
+            dbody.empty();
+            
+            if (cant.length === 0) {
+                dbody.append(`<h5 class="text-center text-secondary py-4">Sin discos.</h5>`);
+                return;
+            }
+
+          
+            const disco = cant; // Suponiendo que la respuesta es un objeto con la cantidad
+
+            dbody.append(`
+                <div class="card-body">
+                    <h1 class="card-title">${disco}</h1>
+                    <p class="card-text">Esta es la cantidad de Discos que posee el gimnasio</p>
+                </div>
+            `);
+        
+    },
+        error: function(err) {
+            console.error("Error al cargar la cantidad de discos:", err);
+        }
+    });
+}
 
 function guardarDisco(e) {
     e.preventDefault();

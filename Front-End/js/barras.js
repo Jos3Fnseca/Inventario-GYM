@@ -53,6 +53,39 @@ function cargarBarras(idFiltro = "") {
     });
 }
 
+function CantidadBarras() {
+    $.ajax({
+        url: `${API_URL}/Barras/barras_cantidad`,
+        method: "GET",
+        headers: getHeaders(),
+        success: function(data) {
+            let cant = Array.isArray(data) ? data : (data.barras || data.data || [data]);
+            console.log("Cantidad de barras:", cant);
+            
+            const dbody = $("#div-cbarras dbody");
+            dbody.empty();
+            
+            if (cant.length === 0) {
+                dbody.append(`<h5 class="text-center text-secondary py-4">Sin barras.</h5>`);
+                return;
+            }
+
+          
+            const barra = cant; // Suponiendo que la respuesta es un objeto con la cantidad
+
+            dbody.append(`
+                <div class="card-body">
+                    <h1 class="card-title">${barra}</h1>
+                    <p class="card-text">Esta es la cantidad de Barras que posee el gimnasio</p>
+                </div>
+            `);
+        
+    },
+        error: function(err) {
+            console.error("Error al cargar la cantidad de barras:", err);
+        }
+    });
+}
 
 function guardarBarra(e) {
     e.preventDefault();

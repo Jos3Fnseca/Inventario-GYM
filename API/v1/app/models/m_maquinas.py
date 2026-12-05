@@ -48,7 +48,19 @@ class M_Maquinas:
     @staticmethod
     def cantidad_maquinas():
         try:
-            count = mongo.db.Maquinas.count_documents({})
-            return count
+            resultado = list(mongo.db.Maquinas.aggregate([
+                {
+                    "$group": {
+                        "_id": None,
+                        "total": {
+                            "$sum": {
+                    "$toInt": "$cantidad"
+                }
+                }}
+                }
+                ]))
+
+            total = resultado[0]["total"] if resultado else 0
+            return total
         except:
             return -1

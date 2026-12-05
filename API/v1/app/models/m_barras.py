@@ -44,3 +44,11 @@ class M_Barras:
             return result.deleted_count
         except:
             return -1
+
+    @staticmethod
+    def cantidad_barras():
+        try:
+            count = mongo.db.Barras.count_documents({})
+            return count
+        except:
+            return -1

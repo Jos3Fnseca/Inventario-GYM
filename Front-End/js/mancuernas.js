@@ -53,6 +53,39 @@ function cargarMancuernas(idFiltro = "") {
     });
 }
 
+function CantidadMancuernas() {
+    $.ajax({
+        url: `${API_URL}/Mancuernas/mancuernas_cantidad`,
+        method: "GET",
+        headers: getHeaders(),
+        success: function(data) {
+            let cant = Array.isArray(data) ? data : (data.mancuernas || data.data || [data]);
+            console.log("Cantidad de mancuernas:", cant);
+
+            const dbody = $("#div-cmancuernas dbody");
+            dbody.empty();
+            
+            if (cant.length === 0) {
+                dbody.append(`<h5 class="text-center text-secondary py-4">Sin mancuernas.</h5>`);
+                return;
+            }
+
+          
+            const mancuerna = cant; // Suponiendo que la respuesta es un objeto con la cantidad
+
+            dbody.append(`
+                <div class="card-body">
+                    <h1 class="card-title">${mancuerna}</h1>
+                    <p class="card-text">Esta es la cantidad de Mancuernas que posee el gimnasio</p>
+                </div>
+            `);
+        
+    },
+        error: function(err) {
+            console.error("Error al cargar la cantidad de mancuernas:", err);
+        }
+    });
+}
 
 function guardarMancuerna(e) {
     e.preventDefault();
@@ -174,13 +207,13 @@ function cargarReportes() {
         }
     });
 
-    // 2. Top 3 Ventas
+    // 2. Top 5 Ventas
     $.ajax({
         url: `${API_URL}/Mancuernas/mancuernas_top5`,
         method: "GET",
         headers: getHeaders(),
         success: function(res) {
-            console.log("Respuesta Top 3 recibida:", res); 
+            console.log("Respuesta Top 5 recibida:", res); 
             let data = [];
             if (Array.isArray(res)) data = res;
             else if (res.data && Array.isArray(res.data)) data = res.data;
@@ -202,12 +235,12 @@ function renderizarGraficoTop5(data) {
     
     if (!data || data.length === 0) {
         data = [
-            { _id: "Sin datos", total_vendido: 0 }
+            { _id: "Sin datos", Mancuernas_Gimnasio: 0 }
         ];
     }
 
-    const labels = data.map(item => item._id || item.peso || 'Sin título');
-    const valores = data.map(item => item.id || item.peso || 0);
+    const labels = data.map(item => item.peso || item.cantidad || 'Sin cantidad');
+    const valores = data.map(item => item.cantidad || item.peso || 0);
 
     if (chartTop5) chartTop5.destroy();
 

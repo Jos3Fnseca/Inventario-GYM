@@ -92,4 +92,15 @@ def obtener_BarrasId(id):
 
     return jsonify(barra), 200
 
+@barras_endpoints.route('/barras_cantidad', methods=['GET'])
+def obtener_cantidad_barras():
 
+    error_token = verificar_token()
+    if error_token:
+        return error_token  # Retorna el error de token si es inválido
+
+    cantidad = M_Barras.cantidad_barras()
+    if cantidad == -1:
+        return jsonify({"error": "Hubo un error, intentelo de nuevo más tarde"}), 500
+
+    return jsonify(cantidad), 200

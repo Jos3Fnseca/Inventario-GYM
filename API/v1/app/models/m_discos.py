@@ -44,3 +44,23 @@ class M_Discos:
             return result.deleted_count
         except:
             return -1
+
+    @staticmethod
+    def cantidad_discos():
+        try:
+            resultado = list(mongo.db.Discos.aggregate([
+                {
+                    "$group": {
+                        "_id": None,
+                        "total": {
+                            "$sum": {
+                    "$toInt": "$cantidad"
+                }
+                }}
+                }
+                ]))
+
+            total = resultado[0]["total"] if resultado else 0
+            return total
+        except:
+            return -1
