@@ -53,7 +53,7 @@ function cargarDiscos(idFiltro = "") {
     });
 }
 
-function CantidadDiscos() {
+function cantidadDiscos() {
     $.ajax({
         url: `${API_URL}/Discos/discos_cantidad`,
         method: "GET",
@@ -107,6 +107,7 @@ function guardarDisco(e) {
         success: function() {
             bootstrap.Modal.getInstance(document.getElementById("modalDisco")).hide();
             cargarDiscos();
+            cantidadDiscos();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -135,6 +136,7 @@ function actualizarDisco(e) {
             bootstrap.Modal.getInstance(document.getElementById("modalDiscoE")).hide();
             alert("Se editó el disco con exito")
             cargarDiscos();
+            cantidadDiscos();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -150,6 +152,7 @@ function eliminarDisco(id) {
         headers: getHeaders(),
         success: function() {
             cargarDiscos();
+            cantidadDiscos();
         },
         error: function() {
             alert("No se pudo eliminar el disco.");

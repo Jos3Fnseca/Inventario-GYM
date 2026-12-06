@@ -48,7 +48,20 @@ class M_Mancuernas:
     @staticmethod
     def top5():
         try:
-            mancuernas_cursor = mongo.db.Mancuernas.find().sort("cantidad", -1).limit(5)
+            mancuernas_cursor = mongo.db.Mancuernas.aggregate([
+                {
+                    "$group": {
+                        "_id": "$peso",
+                        "cantidadTotal": { "$sum": { "$toInt": "$cantidad" } }
+                    }
+                },
+                {
+                    "$sort": { "cantidadTotal": -1 }
+                            },
+                            {
+                                "$limit": 5
+                                }
+                                ])
             mancuernas = []
             for mancuerna in mancuernas_cursor:
                 mancuerna['_id'] = str(mancuerna['_id'])  

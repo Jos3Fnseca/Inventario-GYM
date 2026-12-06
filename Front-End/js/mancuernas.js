@@ -53,7 +53,7 @@ function cargarMancuernas(idFiltro = "") {
     });
 }
 
-function CantidadMancuernas() {
+function cantidadMancuernas() {
     $.ajax({
         url: `${API_URL}/Mancuernas/mancuernas_cantidad`,
         method: "GET",
@@ -107,6 +107,8 @@ function guardarMancuerna(e) {
         success: function() {
             bootstrap.Modal.getInstance(document.getElementById("modalMancuerna")).hide();
             cargarMancuernas();
+            cantidadMancuernas();
+            cargarReportes();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -135,6 +137,8 @@ function actualizarMancuerna(e) {
             bootstrap.Modal.getInstance(document.getElementById("modalMancuernaE")).hide();
             alert("Se editó la mancuerna con exito")
             cargarMancuernas();
+            cantidadMancuernas();
+            cargarReportes();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -150,6 +154,8 @@ function eliminarMancuerna(id) {
         headers: getHeaders(),
         success: function() {
             cargarMancuernas();
+            cantidadMancuernas();
+            cargarReportes();
         },
         error: function() {
             alert("No se pudo eliminar la mancuerna.");
@@ -175,7 +181,7 @@ function cargarReportes() {
     });
 }
 
-    // 2. Top 5 Ventas
+    // 2. Top 5 de mancuernas con más peso
     $.ajax({
         url: `${API_URL}/Mancuernas/mancuernas_top5`,
         method: "GET",
@@ -239,8 +245,8 @@ function renderizarGraficoTop5(data) {
         ];
     }
 
-    const labels = data.map(item => item.peso || item.cantidad || 'Sin cantidad');
-    const valores = data.map(item => item.cantidad || item.peso || 0);
+    const labels = data.map(item => item._id || item.peso || 'Sin peso');
+    const valores = data.map(item => item.cantidadTotal || item.cantidad || 0);
 
     if (chartTop5) chartTop5.destroy();
 

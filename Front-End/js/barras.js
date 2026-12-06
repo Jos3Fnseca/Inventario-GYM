@@ -53,7 +53,7 @@ function cargarBarras(idFiltro = "") {
     });
 }
 
-function CantidadBarras() {
+function cantidadBarras() {
     $.ajax({
         url: `${API_URL}/Barras/barras_cantidad`,
         method: "GET",
@@ -107,6 +107,7 @@ function guardarBarra(e) {
         success: function() {
             bootstrap.Modal.getInstance(document.getElementById("modalBarra")).hide();
             cargarBarras();
+            cantidadBarras();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -135,6 +136,7 @@ function actualizarBarra(e) {
             bootstrap.Modal.getInstance(document.getElementById("modalBarraE")).hide();
             alert("Se editó la barra con exito")
             cargarBarras();
+            cantidadBarras();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -150,6 +152,7 @@ function eliminarBarra(id) {
         headers: getHeaders(),
         success: function() {
             cargarBarras();
+            cantidadBarras();
         },
         error: function() {
             alert("No se pudo eliminar la barra.");

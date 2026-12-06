@@ -53,7 +53,7 @@ function cargarMaquinas(idFiltro = "") {
     });
 }
 
-function CantidadMaquinas() {
+function cantidadMaquinas() {
     $.ajax({
         url: `${API_URL}/Maquinas/maquinas_cantidad`,
         method: "GET",
@@ -107,6 +107,7 @@ function guardarMaquina(e) {
         success: function() {
             bootstrap.Modal.getInstance(document.getElementById("modalMaquina")).hide();
             cargarMaquinas();
+            cantidadMaquinas();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -135,6 +136,7 @@ function actualizarMaquina(e) {
             bootstrap.Modal.getInstance(document.getElementById("modalMaquinaE")).hide();
             alert("Se editó la máquina con exito")
             cargarMaquinas();
+            cantidadMaquinas();
         },
         error: function(err) {
             alert("Error al guardar: " + (err.responseJSON?.message || err.statusText));
@@ -150,6 +152,7 @@ function eliminarMaquina(id) {
         headers: getHeaders(),
         success: function() {
             cargarMaquinas();
+            cantidadMaquinas();
         },
         error: function() {
             alert("No se pudo eliminar la máquina.");

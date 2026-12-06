@@ -165,7 +165,7 @@
                                         <tr>
                                             <th>ID</th>
                                             <th>Nombre</th>
-                                            <th>Cantidad</th>
+                                            <th>Peso</th>
                                             <th class="text-end">Acciones</th>
                                         </tr>
                                     </thead>
@@ -220,7 +220,7 @@
     <script src="../js/barras.js"></script>
     <script>
         $(document).ready(() => cargarBarras());
-        $(document).ready(() => CantidadBarras());
+        $(document).ready(() => cantidadBarras());
 
         $("#form-barra").on("submit", guardarBarra);
         $("#form-barra-E").on("submit", actualizarBarra);

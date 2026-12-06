@@ -125,11 +125,11 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Gráfico de ventas -->
+                    <!-- Gráfico de mancuernas con mayor cantidad -->
                     <div style="padding: 50px 0px 0px 0px; justify-content: center;">
                         <div class="col-md-6">
                             <div class="card border-secondary-subtle h-100">
-                                <div class="card-header fw-semibold">Top 5 Ventas</div>
+                                <div class="card-header fw-semibold">Mancuernas con mayor cantidad</div>
                                 <div class="card-body d-flex align-items-center justify-content-center"
                                     style="height: 300px;" id="chart-top5-container">
                                     <canvas id="canvasTop5"></canvas>
@@ -231,7 +231,7 @@
     <script src="../js/mancuernas.js"></script>
     <script>
         $(document).ready(() => cargarMancuernas());
-        $(document).ready(() => CantidadMancuernas());
+        $(document).ready(() => cantidadMancuernas());
         $(document).ready(() => cargarReportes())
         $("#form-mancuerna").on("submit", guardarMancuerna);
         $("#form-mancuerna-E").on("submit", actualizarMancuerna);
