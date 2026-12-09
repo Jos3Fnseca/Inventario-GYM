@@ -53,6 +53,7 @@ function cargarMancuernas(idFiltro = "") {
     });
 }
 
+//Función para obtener la cantidad total de mancuernas que tiene el gimnasio, cuenta los valores en cantidad y los suma
 function cantidadMancuernas() {
     $.ajax({
         url: `${API_URL}/Mancuernas/mancuernas_cantidad`,
@@ -74,7 +75,7 @@ function cantidadMancuernas() {
             const mancuerna = cant; // Suponiendo que la respuesta es un objeto con la cantidad
 
             dbody.append(`
-                <div class="card-body">
+                <div class="card-body ">
                     <h1 class="card-title">${mancuerna}</h1>
                     <p class="card-text">Esta es la cantidad de Mancuernas que posee el gimnasio</p>
                 </div>
@@ -163,7 +164,7 @@ function eliminarMancuerna(id) {
     });
 }
 
-//Gráfico top 5 mancuernas
+//Gráfico par mostrar las 5 mancuernas que tienen más cantidad.
 function cargarReportes() {
     // 1. Health Check
     $.ajax({
@@ -181,7 +182,7 @@ function cargarReportes() {
     });
 }
 
-    // 2. Top 5 de mancuernas con más peso
+    // Top 5 Mancuernas con masyor cantidad
     $.ajax({
         url: `${API_URL}/Mancuernas/mancuernas_top5`,
         method: "GET",
@@ -196,7 +197,7 @@ function cargarReportes() {
 
 
 
-// Lógica de Reportes con Gráficos
+// Gráfico
 function cargarReportes() {
     // 1. Health Check
     $.ajax({
@@ -213,7 +214,7 @@ function cargarReportes() {
         }
     });
 
-    // 2. Top 5 Ventas
+    // Top 5 Mancuernas con mayor cantidad
     $.ajax({
         url: `${API_URL}/Mancuernas/mancuernas_top5`,
         method: "GET",

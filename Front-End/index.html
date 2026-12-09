@@ -5,7 +5,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Inicio</title>
-    <!--<link href="../Front-End/css/formularios.css" rel="stylesheet" />-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -13,9 +12,6 @@
 <style>
     body{
         background-color: #f8f9fa;
-        background-image: url("");
-        background-size: cover;
-        background-repeat: no-repeat;
     }
 </style>
 <body>
@@ -44,7 +40,8 @@
                 <div class="card mb-3" style="max-width: 540px;">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="https://static.vecteezy.com/system/resources/previews/017/334/016/non_2x/gym-barbell-icon-flat-sport-exercise-vector.jpg"
+                            <!--https://static.vecteezy.com/system/resources/previews/017/334/016/non_2x/gym-barbell-icon-flat-sport-exercise-vector.jpg-->
+                            <img src="/Front-End/img/Barra.png"
                                 class="img-fluid rounded-start" alt="...">
                         </div>
                         <div class="col-md-8">
@@ -61,7 +58,8 @@
                 <div class="card mb-3" style="max-width: 540px;">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="https://st3.depositphotos.com/2863223/19226/v/450/depositphotos_192260360-stock-illustration-disc-barbell-sport-icon-bodybuilding.jpg"
+                            <!--https://st3.depositphotos.com/2863223/19226/v/450/depositphotos_192260360-stock-illustration-disc-barbell-sport-icon-bodybuilding.jpg-->
+                            <img src="/Front-End/img/Disco.png"
                                 class="img-fluid rounded-start" alt="...">
                         </div>
                         <div class="col-md-8">
@@ -78,7 +76,8 @@
                 <div class="card mb-3" style="max-width: 540px;">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="https://images.scalebranding.com/h-gym-dumbbell-logo-9aa2aeb3-fcda-497d-b284-752d3b0b6562.jpg"
+                            <!--https://images.scalebranding.com/h-gym-dumbbell-logo-9aa2aeb3-fcda-497d-b284-752d3b0b6562.jpg-->
+                            <img src="/Front-End/img/Mancuerna.png"
                                 class="img-fluid rounded-start" alt="...">
                         </div>
                         <div class="col-md-8">
@@ -95,8 +94,8 @@
                 <div class="card mb-3" style="max-width: 540px;">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="https://static.vecteezy.com/system/resources/previews/055/108/449/non_2x/gym-machine-solid-icon-icon-for-your-website-mobile-presentation-and-logo-design-vector.jpg"
-                                class="img-fluid rounded-start" alt="...">
+                            <!--https://static.vecteezy.com/system/resources/previews/055/108/449/non_2x/gym-machine-solid-icon-icon-for-your-website-mobile-presentation-and-logo-design-vector.jpg-->
+                            <img src="/Front-End/img/Maquina.png" class="img-fluid rounded-start" alt="...">
                         </div>
                         <div class="col-md-8">
                             <div class="card-body">
@@ -111,6 +110,7 @@
         </div>
 
     </div>
+    <!--
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/index.js"></script>
@@ -127,13 +127,14 @@
         }
 
         function abrirModalEditar(barra) {
-            //$("#modal-titulo").text("Editar Barra");
+            $("#modal-titulo").text("Editar Barra");
             $("#barra-id-E").val(barra._id?.$oid || barra._id || barra.id);
             $("#nombreE").val(barra.tipo);
             $("#pesoE").val(barra.peso);
             new bootstrap.Modal(document.getElementById("modalBarraE")).show();
         }
     </script>
+    -->
 </body>
 
 </html>

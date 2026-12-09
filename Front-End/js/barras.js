@@ -7,7 +7,7 @@ function getHeaders() {
     return token ? { "Authorization": "Bearer " + token } : {};
 }
 
-// Lógica CRUD de Barras
+// CRUD de Barras
 function cargarBarras(idFiltro = "") {
     let url = `${API_URL}/Barras/`;
     if (idFiltro) url += `barras_buscar/${encodeURIComponent(idFiltro)}`;
@@ -53,6 +53,7 @@ function cargarBarras(idFiltro = "") {
     });
 }
 
+//Función para obtener la cantidad total de barras que tiene el gimnasio, diferente a los otros, esta funcion cuenta la cantidad de registros de la tabla
 function cantidadBarras() {
     $.ajax({
         url: `${API_URL}/Barras/barras_cantidad`,

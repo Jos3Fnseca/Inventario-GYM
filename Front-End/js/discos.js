@@ -7,7 +7,7 @@ function getHeaders() {
     return token ? { "Authorization": "Bearer " + token } : {};
 }
 
-// Lógica CRUD de Discos
+//CRUD de Discos
 function cargarDiscos(idFiltro = "") {
     let url = `${API_URL}/Discos/`;
     if (idFiltro) url += `discos_buscar/${encodeURIComponent(idFiltro)}`;
@@ -53,6 +53,7 @@ function cargarDiscos(idFiltro = "") {
     });
 }
 
+//Función para obtener la cantidad total de discos que tiene el gimnasio, cuenta los valores en cantidad y los suma
 function cantidadDiscos() {
     $.ajax({
         url: `${API_URL}/Discos/discos_cantidad`,

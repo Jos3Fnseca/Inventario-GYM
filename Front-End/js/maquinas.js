@@ -7,7 +7,7 @@ function getHeaders() {
     return token ? { "Authorization": "Bearer " + token } : {};
 }
 
-// Lógica CRUD de Máquinas
+//CRUD de Máquinas
 function cargarMaquinas(idFiltro = "") {
     let url = `${API_URL}/Maquinas/`;
     if (idFiltro) url += `maquinas_buscar/${encodeURIComponent(idFiltro)}`;
@@ -53,6 +53,7 @@ function cargarMaquinas(idFiltro = "") {
     });
 }
 
+//Función para obtener la cantidad total de máquinas que tiene el gimnasio, cuenta los valores en cantidad y los suma
 function cantidadMaquinas() {
     $.ajax({
         url: `${API_URL}/Maquinas/maquinas_cantidad`,
