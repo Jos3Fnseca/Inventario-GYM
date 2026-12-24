@@ -1,7 +1,7 @@
-const API_URL = "http://127.0.0.1:5000/api/v1";
-const BASE_URL = "http://127.0.0.1:5000";
-
-
+const API_URL = "https://inventario-gym-api.onrender.com/api/v1";
+const BASE_URL = "https://inventario-gym-api.onrender.com";
+// URL local: http://127.0.0.1:5000/api/v1
+// http://127.0.0.1:5000
 function getHeaders() {
     const token = "TokenPrueba";
     return token ? { "Authorization": "Bearer " + token } : {};
